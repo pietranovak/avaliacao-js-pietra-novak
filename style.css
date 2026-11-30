@@ -1,0 +1,169 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eee5da;
+    font-family: Arial, sans-serif;
+    color: #574638;
+    padding: 35px 15px;
+}
+
+.painel {
+    background-color: #fffdf9;
+    max-width: 520px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    border-top: 5px solid #98785c;
+}
+
+.topo {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5d8c9;
+}
+
+.topo h1 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: #795b43;
+    margin-bottom: 8px;
+}
+
+.topo p {
+    font-size: 14px;
+    color: #95816d;
+}
+
+form h2 {
+    font-size: 17px;
+    color: #85684e;
+    margin: 22px 0 15px;
+}
+
+.grupo-campo {
+    margin-bottom: 16px;
+}
+
+.linha-dupla {
+    display: flex;
+    gap: 15px;
+}
+
+.linha-dupla .grupo-campo {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #68513d;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddcdbb;
+    border-radius: 6px;
+    background-color: #faf6f0;
+    font-size: 14px;
+    color: #574638;
+}
+
+input::placeholder {
+    color: #aa9a88;
+}
+
+input:focus {
+    outline: none;
+    border-color: #98785c;
+    background-color: white;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5d8c9;
+    margin: 22px 0;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background-color: #8b6b4f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #72543c;
+}
+
+#erro {
+    color: #a34f43;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+#resultado {
+    margin-top: 20px;
+}
+
+.nota-pedido {
+    background-color: #f7f0e7;
+    border: 1px solid #e3d4c3;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.nota-pedido h2 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: #795b43;
+    margin-bottom: 15px;
+}
+
+.nota-pedido p {
+    font-size: 14px;
+    margin-bottom: 9px;
+    color: #65513f;
+}
+
+.nota-pedido .destaque-total {
+    font-size: 17px;
+    font-weight: bold;
+    color: #795b43;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #cbb69f;
+}
+
+footer {
+    text-align: center;
+    margin-top: 23px;
+    padding-top: 15px;
+    border-top: 1px solid #e5d8c9;
+    color: #a18e7b;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .painel {
+        padding: 22px 18px;
+    }
+
+    .linha-dupla {
+        flex-direction: column;
+        gap: 0;
+    }
+}
