@@ -1,4 +1,5 @@
 
+
 const formulario = document.getElementById("form-pedido");
 const erro = document.getElementById("erro");
 const resultado = document.getElementById("resultado");
@@ -16,7 +17,6 @@ function formatarPreco(valor) {
     });
 }
 
-
 function calcularData() {
     const hoje = new Date();
     const vencimento = new Date();
@@ -29,6 +29,44 @@ function calcularData() {
     };
 }
 
+function validarCPF(cpf) {
+    const numeros = cpf.replace(/\D/g, "");
+
+    if (numeros.length !== 11 || /^(\d)\1{10}$/.test(numeros)) {
+        return false;
+    }
+
+    let soma = 0;
+
+    for (let i = 0; i < 9; i++) {
+        soma += Number(numeros[i]) * (10 - i);
+    }
+
+    let resto = (soma * 10) % 11;
+
+    if (resto === 10) {
+        resto = 0;
+    }
+
+    if (resto !== Number(numeros[9])) {
+        return false;
+    }
+
+    soma = 0;
+
+    for (let i = 0; i < 10; i++) {
+        soma += Number(numeros[i]) * (11 - i);
+    }
+
+    resto = (soma * 10) % 11;
+
+    if (resto === 10) {
+        resto = 0;
+    }
+
+    return resto === Number(numeros[10]);
+}
+
 formulario.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
@@ -39,18 +77,24 @@ formulario.addEventListener("submit", function(evento) {
     const cpf = document.getElementById("cpf").value.trim();
     const produto = document.getElementById("produto").value.trim();
     const precoDigitado = document.getElementById("preco").value.trim();
-    const quantidade = Number(document.getElementById("quantidade").value);
+    const quantidadeDigitada = document.getElementById("quantidade").value;
+    const quantidade = Number(quantidadeDigitada);
 
-    if (cliente === "" || cpf === "" || produto === "" || precoDigitado === "" || document.getElementById("quantidade").value === "") {
+    if (
+        cliente === "" ||
+        cpf === "" ||
+        produto === "" ||
+        precoDigitado === "" ||
+        quantidadeDigitada === ""
+    ) {
         erro.textContent = "Por favor, preencha todos os campos.";
         return;
     }
 
-    if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(cpf)) {
+    if (!validarCPF(cpf)) {
         erro.textContent = "Digite um CPF válido.";
         return;
     }
-
 
     if (!Number.isInteger(quantidade) || quantidade <= 0) {
         erro.textContent = "Digite uma quantidade maior que zero.";
@@ -80,7 +124,6 @@ formulario.addEventListener("submit", function(evento) {
 
     const total = subtotal - desconto + frete;
     const datas = calcularData();
-
 
     resultado.innerHTML = `
         <div class="nota-pedido">
